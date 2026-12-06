@@ -1,6 +1,6 @@
 package journeyPlanner;
 
-import dataStructures.BSTree;
+import dataStructures.AVLTree; 
 import dataStructures.Iterator;
 import dataStructures.SortedMap;
 import dataStructures.Map.Entry;
@@ -11,14 +11,13 @@ import dataStructures.Map.Entry;
  *
  * Space complexity: O(P), where P is the number of journeys that depart from the station.
  */
-public class Station {
+class Station {
 
     private final String name;
     private final int index;
     private final SortedMap<DepartureKey, Journey> departures;
 
     /**
-     * Returns the name of the station, as written in the line definition.
      *
      * Time complexity: best case O(1); worst case O(1).
      *
@@ -28,7 +27,7 @@ public class Station {
     Station(String name, int index){
         this.name = name;
         this.index = index;
-        departures = new BSTree<>();
+        departures = new AVLTree<>();
     }
 
     /**
@@ -36,7 +35,7 @@ public class Station {
      *
      * Time complexity: best case O(1); worst case O(1).
      *
-     * @return
+     * @return name of the station
      */
     String getName(){
         return name;
@@ -47,7 +46,7 @@ public class Station {
      *
      * Time complexity: best case O(1); worst case O(1).
      *
-     * @return
+     * @return index of the station
      */
     int getIndex(){
         return  index;
@@ -59,7 +58,7 @@ public class Station {
      * Time complexity (P = departures of the station): best case O(1) (empty map); worst case O(P) (degenerate tree);
      *
      * @param time - departure time (HH:mm)
-     * @param order - insertion order of the jorney
+     * @param order - insertion order of the journey
      * @param journey - the journey
      */
     void addDeparture(String time, int order, Journey journey){
@@ -72,7 +71,7 @@ public class Station {
      * Time complexity (P = departures of the station): best case O(1) (it is at the root); worst case O(P)
      * (degenerate tree);
      * @param time - departure time (HH:mm)
-     * @param order - insertion order of the jorney
+     * @param order - insertion order of the journey
      */
     void removeDeparture(String time, int order){
         departures.remove(new DepartureKey(time, order));

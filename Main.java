@@ -71,6 +71,7 @@ public class Main {
 				case FINDJOURNEY -> Main.findJourney(in, jp);
 				case FINDJOURNEYMINSTOPS -> Main.findJourneyMinStops(in, jp);
 				case REMOVEJOURNEY -> Main.removeJourney(in, jp);
+				case MINTRANSFERS -> Main.minTransfers(in, jp);
 
 				default -> {
 				}
@@ -179,6 +180,29 @@ public class Main {
 			System.out.printf(Interactions.WRONG_ORDER.getString());
 		else
 			printTrip(jp.findJourneyMinStops(origin, destination, times[0], times[1]), true);
+	}
+	
+	/**
+	 * 
+	 * @param in
+	 * @param jp
+	 */
+	private static void minTransfers(Scanner in, JourneyPlanner jp) {
+		String origin = in.nextLine().trim();
+		String destination = in.nextLine().trim();
+		
+		if(!jp.hasStation(origin) || !jp.hasStation(destination)) 
+			System.out.printf(Interactions.INVALID_STATION.getString());
+		else if (!jp.inOrder(origin, destination))
+			System.out.printf(Interactions.WRONG_ORDER.getString());
+		else {
+			int transfers = jp.minTransfers(origin, destination);
+			
+			if(transfers == -1)
+				System.out.printf(Interactions.CANT_REACH.getString());
+			else
+				System.out.printf(Interactions.TRANSFERS.getString(), transfers);
+		}
 	}
 
 	/**

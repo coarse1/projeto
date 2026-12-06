@@ -15,7 +15,7 @@ import dataStructures.exceptions.NoSuchElementException;
 class BreadthIterator<E> implements Iterator<E> {
 
 	private final BTNode<E> root;
-	private List<BTNode<E>> queue;
+	private Queue<BTNode<E>> queue;
 
 	/**
 	 * Constructor
@@ -46,11 +46,11 @@ class BreadthIterator<E> implements Iterator<E> {
 	public E next() throws NoSuchElementException {
 		if(!hasNext())
 			throw new NoSuchElementException();
-		BTNode<E> node = queue.removeFirst();
+		BTNode<E> node = queue.dequeue();
 		if(node.getLeftChild() != null)
-			queue.addLast((BTNode<E>) node.getLeftChild());
+			queue.enqueue((BTNode<E>) node.getLeftChild());
 		if(node.getRightChild() != null)
-			queue.addLast((BTNode<E>) node.getRightChild());
+			queue.enqueue((BTNode<E>) node.getRightChild());
 		return node.getElement();
 	}
 
@@ -60,8 +60,8 @@ class BreadthIterator<E> implements Iterator<E> {
 	 */
 	@Override
 	public void rewind() {
-		queue = new SinglyLinkedList<>();
+		queue = new QueueInList<>();
 		if(root != null)
-			queue.addLast(root);
+			queue.enqueue(root);
 	}
 }
