@@ -7,5 +7,5 @@ package mainEnum;
  * Space complexity: O(1) (fixed number of constants).
  */
 public enum Commands {
-	HELP, QUIT, ADDJOURNEY, FINDJOURNEY, FINDJOURNEYMINSTOPS, REMOVEJOURNEY;
+	HELP, QUIT, ADDJOURNEY, FINDJOURNEY, FINDJOURNEYMINSTOPS, REMOVEJOURNEY, MINTRANSFERS;
 }

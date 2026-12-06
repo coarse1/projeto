@@ -53,17 +53,21 @@ public class JourneyClass implements Journey {
 
 	@Override
 	public  int positionOf(int stationIndex){
-		int position = -1;
-		boolean found= false;
-		int i = 0;
-		while(!found && i < stations.length){
-			if(stations[i] == stationIndex){
-				position = i;
-				found = true;
-			}
-			i++;
+		int low = 0;
+		int high = stations.length - 1;
+		
+		while(low <= high) {
+			int mid = low + ((high - low) / 2);
+			
+			if(stations[mid] == stationIndex)
+				return mid;
+			
+			if(stations[mid] < stationIndex)
+				low = mid + 1;
+			else
+				high = mid - 1;
 		}
-		return position;
+		return -1;
 	}
 
 	/**

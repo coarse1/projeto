@@ -7,6 +7,8 @@ import java.io.*;
 
 import dataStructures.Map;
 import dataStructures.Map.Entry;
+import dataStructures.Queue;
+import dataStructures.QueueInList;
 import dataStructures.SepChainHashTable;
 
 /**
@@ -47,7 +49,7 @@ public class JourneyPlannerClass implements JourneyPlanner {
 	@Override
 	public void addStation(String name) {
 		line.addLast(name);
-		stations.put(name.toLowerCase(), new Station(name, line.size()));
+		stations.put(name.toLowerCase(), new Station(name, stations.size()));
 	}
 
 	@Override
@@ -92,7 +94,7 @@ public class JourneyPlannerClass implements JourneyPlanner {
 				int start = journey.positionOf(from.getIndex());
 				int end = journey.positionOf(to.getIndex());
 				if(start >= 0 && end>=0 && start < end)
-					return makeTrip(journey, journey.positionOf(from.getIndex()), end);
+					return makeTrip(journey, start, end);
 			}
 		}
 		return null;
@@ -116,7 +118,7 @@ public class JourneyPlannerClass implements JourneyPlanner {
 				int start = journey.positionOf(from.getIndex());
 				int end = journey.positionOf(to.getIndex());
 				if(start >= 0 && end>=0 && start < end) {
-					Trip trip = makeTrip(journey, journey.positionOf(from.getIndex()), end);
+					Trip trip = makeTrip(journey, start, end);
 					if(isBetter(trip, best))
 						best = trip;
 				}
@@ -133,6 +135,61 @@ public class JourneyPlannerClass implements JourneyPlanner {
 			Stop stop = journey.getStop(i);
 			getStation(stop.name()).removeDeparture(stop.departure(), journey.getOrder());
 		}
+	}
+	
+	@Override
+	public int minTransfers(String origin, String destination) {
+		Station from = getStation(origin);
+		Station to = getStation(destination);
+		
+		if(from.getIndex() == to.getIndex())
+			return 0;
+		
+		Queue<Station> stationsQueue = new QueueInList<Station>();
+		stationsQueue.enqueue(from);
+		
+		boolean[] visited = new boolean[stations.size()];
+		visited[from.getIndex()] = true;
+		
+		Map<Integer, Integer> journeyEarliestStopIndex = new SepChainHashTable<>();
+		int transfers = 0;
+		
+		while(!stationsQueue.isEmpty()) {
+			int steps = stationsQueue.size();
+			
+			for(int i = 0; i < steps; i++) {
+				Station station = stationsQueue.dequeue();
+				Iterator<Entry<DepartureKey, Journey>> journeysIt = station.departures();
+				
+				while(journeysIt.hasNext()) {
+					Journey journey = journeysIt.next().value();
+					int start = journey.positionOf(station.getIndex());
+					
+					Integer earliestStopIndex = journeyEarliestStopIndex.get(journey.getOrder());
+					int end = (earliestStopIndex != null ? earliestStopIndex : journey.getNumberOfStops());
+					
+					if(start < end) {
+						journeyEarliestStopIndex.put(journey.getOrder(), start);
+						
+						for(int j = start + 1; j < end; j++) {
+							Station next = getStation(journey.getStop(j).name());
+							if(next.getIndex() > to.getIndex())
+								break;
+							if(next.getIndex() == to.getIndex())
+								return transfers;
+							if(!visited[next.getIndex()]) {
+								visited[next.getIndex()] = true;
+								stationsQueue.enqueue(next);
+							}
+						}
+					}
+
+				}
+			}
+			transfers++;
+		}
+		
+		return -1;
 	}
 
 	/**

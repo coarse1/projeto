@@ -101,5 +101,13 @@ public interface JourneyPlanner extends Serializable {
 	 * @param ID - identifier of the journey
 	 */
 	void removeJourney(String ID);
+	
+	/**
+	 * 
+	 * @param origin
+	 * @param destination
+	 * @return
+	 */
+	int minTransfers(String origin, String destination);
 
 }
