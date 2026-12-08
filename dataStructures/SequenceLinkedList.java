@@ -81,8 +81,8 @@ abstract class SequenceLinkedList<E> extends LinkedList<E> implements List<E> {
 	 * 
 	 * Temporal complexity: best case: O(1), worst case: O(n)
 	 * 
-	 * @param position
-	 * @return
+	 * @param position of the node
+	 * @return node at the given position
 	 */
 	LinkedNode<E> getNode(int position) {
 		LinkedNode<E> node = head;
@@ -153,8 +153,8 @@ abstract class SequenceLinkedList<E> extends LinkedList<E> implements List<E> {
 
 	/**
 	 *
-	 * @param position
-	 * @param element
+	 * @param position to be added at
+	 * @param element to be added
 	 */
 	abstract void addMiddle(int position, E element);
 
@@ -165,7 +165,7 @@ abstract class SequenceLinkedList<E> extends LinkedList<E> implements List<E> {
 	 * 
 	 * @param position
 	 * @pre position > 0 && position < size()
-	 * @return
+	 * @return a pairNode, with the node at this position and its previous node
 	 */
 	pairNode<E> getNodes(int position) {
 		LinkedNode<E> prevNode = this.getNode(position - 1);
@@ -251,6 +251,7 @@ abstract class SequenceLinkedList<E> extends LinkedList<E> implements List<E> {
 
 	/**
 	 * Appends element to the end of the list.
+	 * 
 	 */
 	void addElem(E element) {
 		this.addLast(element);

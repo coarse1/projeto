@@ -22,12 +22,14 @@ class SepChainHTIterator<K, V> implements Iterator<Map.Entry<K, V>> {
 	private Iterator<Entry<K, V>> it;
 
 	/**
+	 * 
 	 * Temporal complexity:
 	 * 
-	 * O(1) in the average and best case
-	 * O(n) in the worst case - if it needs to traverse the whole table in search of a valid set of entries
+	 * O(1) in the average and best case 
+	 * O(m) in the worst case, where m is the capacity of the table - if it needs to traverse the whole table 
+	 * in search of a valid set of entries
 	 * 
-	 * @param table
+	 * @param table to be iterated on
 	 */
 	public SepChainHTIterator(Set<Entry<K, V>>[] table) {
 		this.table = table;
@@ -37,10 +39,12 @@ class SepChainHTIterator<K, V> implements Iterator<Map.Entry<K, V>> {
 	}
 
 	/**
-	 * Temporal complexity: 
 	 * 
-	 * O(1) in the average and best case
-	 * O(n) in the worst case - if it needs to traverse the whole table in search of a valid set of entries
+	 * Temporal complexity:
+	 * 
+	 * O(1) in the average and best case 
+	 * O(m) in the worst case, where m is the capacity of the table - if it needs to traverse the whole table 
+	 * in search of a valid set of entries
 	 */
 	@Override
 	public boolean hasNext() {
@@ -49,10 +53,11 @@ class SepChainHTIterator<K, V> implements Iterator<Map.Entry<K, V>> {
 	}
 
 	/**
-	 *  Temporal complexity: 
-	 *  
-	 * O(1) in the average and best case
-	 * O(n) in the worst case - if it needs to traverse the whole table in search of a valid set of entries
+	 * Temporal complexity:
+	 * 
+	 * O(1) in the average and best case 
+	 * O(m) in the worst case, where m is the capacity of the table - if it needs to traverse the whole table 
+	 * in search of a valid set of entries
 	 */
 	@Override
 	public Entry<K, V> next() throws NoSuchElementException {
@@ -63,10 +68,11 @@ class SepChainHTIterator<K, V> implements Iterator<Map.Entry<K, V>> {
 	}
 
 	/**
-	 *  Temporal complexity: 
-	 *  
-	 * O(1) in the average and best case
-	 * O(n) in the worst case - if it needs to traverse the whole table in search of a valid set of entries
+	 * Temporal complexity:
+	 * 
+	 * O(1) in the average and best case 
+	 * O(m) in the worst case, where m is the capacity of the table - if it needs to traverse the whole table 
+	 * in search of a valid set of entries
 	 */
 	@Override
 	public void rewind() {
@@ -78,8 +84,9 @@ class SepChainHTIterator<K, V> implements Iterator<Map.Entry<K, V>> {
 	/**
 	 * Temporal complexity:
 	 * 
-	 * O(1) in the average and best case
-	 * O(n) in the worst case - if it needs to traverse the whole table in search of a valid set of entries
+	 * O(1) in the average and best case 
+	 * O(m) in the worst case, where m is the capacity of the table - if it needs to traverse the whole table 
+	 * in search of a valid set of entries
 	 */
 	private void advance() {
 		while (!it.hasNext() && count + 1 < table.length) {

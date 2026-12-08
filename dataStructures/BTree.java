@@ -26,6 +26,8 @@ abstract class BTree<E> extends LinkedTree<E> {
      * 
      * O(1) if empty or if the root is also a leaf node (there is only one element in the tree)
      * O(n) in any other situation, as it must visit every child node. 
+     * 
+     * @return the height of the tree or -1 if it is empty
      */
     public int getHeight() {
         if(isEmpty())
@@ -41,13 +43,13 @@ abstract class BTree<E> extends LinkedTree<E> {
      * O(1) if empty or if the root is the leftmost element
      * O(n) if the tree is completely skewed to the left
      * 
-     * @return leftmost element
+     * @return leftmost node or null if empty
      */
     BTNode<E> furtherLeftElement() {
         if(root == null)
             return null;
         return ((BTNode<E>) root).furtherLeftElement();
-    };
+    }
 
     /**
      * Return the further right node of the tree
@@ -58,7 +60,7 @@ abstract class BTree<E> extends LinkedTree<E> {
      * O(n) if the tree is completely skewed to the right
      * 
      * 
-     * @return rightmost element
+     * @return rightmost node or null if empty
      */
     BTNode<E> furtherRightElement() {
         if(root == null)

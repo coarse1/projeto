@@ -6,7 +6,7 @@ import dataStructures.SortedMap;
 import dataStructures.Map.Entry;
 
 /**
- * Station of the line: its name as written in the line definition, its position on the line and a sorted map (BSTree)
+ * Station of the line: its name as written in the line definition, its position on the line and a sorted map (AVLTree)
  * with the journeys that depart from it, ordered by departure time and insertion order.
  *
  * Space complexity: O(P), where P is the number of journeys that depart from the station.
@@ -18,6 +18,7 @@ class Station {
     private final SortedMap<DepartureKey, Journey> departures;
 
     /**
+     * Constructor.
      *
      * Time complexity: best case O(1); worst case O(1).
      *
@@ -55,7 +56,8 @@ class Station {
     /**
      * Inserts a departure of a journey on the sorted map of the station.
      *
-     * Time complexity (P = departures of the station): best case O(1) (empty map); worst case O(P) (degenerate tree);
+     * Time complexity (P = departures of the station): best case O(1) (empty map);
+     * average and worst case O(log P) (balanced tree)
      *
      * @param time - departure time (HH:mm)
      * @param order - insertion order of the journey
@@ -68,8 +70,9 @@ class Station {
     /**
      * Removes a departure from the sorted map of the station.
      *
-     * Time complexity (P = departures of the station): best case O(1) (it is at the root); worst case O(P)
-     * (degenerate tree);
+     * Time complexity (P = departures of the station): best case O(1) (it is at the root); 
+     * average and worst case O(log P) (balanced tree)
+     * 
      * @param time - departure time (HH:mm)
      * @param order - insertion order of the journey
      */
@@ -80,8 +83,8 @@ class Station {
     /**
      * Returns the departures of the station, ordered by time and insertion order.
      *
-     * Time complexity (P = departures of the station): best case O(1) (no departures); worst case O(P)
-     * (goes to the leftmost node of a degenerate tree).
+     * Time complexity (P = departures of the station): best case O(1) (no departures);
+     * average and worst case O(log P) (balanced tree)
      *
      * @return iterator of the departures
      */

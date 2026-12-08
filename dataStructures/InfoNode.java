@@ -10,8 +10,9 @@ package dataStructures;
 interface InfoNode<E> extends Node<E>{
 
     /**
-     * Update the element
-     * @param elem
+     * Update the element in the node.
+     * 
+     * @param elem - new element to set the node to
      */
     void setElement(E elem);
 }

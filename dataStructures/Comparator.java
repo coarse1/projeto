@@ -18,9 +18,10 @@ public interface Comparator<E> extends Serializable {
      * signum(compare(x, y)) == -signum(compare(y, x)) for all x and y.
      * relation is transitive: ((compare(x, y)>0) && (compare(y, z)>0)) implies compare(x, z)>0.
      * compare(x, y)==0 implies that signum(compare(x, z))==signum(compare(y, z)) for all z.
-     * @param x
-     * @param y
-     * @return
+     * 
+     * @param x - a certain element X
+     * @param y - a certain element Y
+     * @return the comparison between X and Y. It will be a number. 0 if they are equal, negative if X < Y, positive if X > Y
      */
     int compare(E x, E y);
 }

@@ -29,7 +29,7 @@ public class InOrderIterator<E> implements Iterator<E> {
      *	O(log n) in the average case
      *	O(n) in the worst case - the tree is completely skewed left
      *
-     * @param root
+     * @param root - root of the tree
      */
     public  InOrderIterator(BTNode<E> root) {
         this.root=root;
@@ -62,7 +62,7 @@ public class InOrderIterator<E> implements Iterator<E> {
      *	O(n) in the worst case - the tree is skewed
      *
      * @return the next element in the iteration
-     * @throws NoSuchElementException - if call is made without verifying pre-condition
+     * @throws NoSuchElementException - if there is no next element
      */
     @Override
     public E next() {
@@ -108,6 +108,7 @@ public class InOrderIterator<E> implements Iterator<E> {
      *	O(n) in the worst case - the tree is completely skewed left
      * 
      */
+    @Override
     public void rewind() {
         if (root==null)
             next=null;
