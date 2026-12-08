@@ -70,7 +70,8 @@ class Station {
     /**
      * Removes a departure from the sorted map of the station.
      *
-     * Time complexity (P = departures of the station): best case O(1) (it is at the root); 
+     * Time complexity (P = departures of the station): 
+     * best case O(1) (empty tree); 
      * average and worst case O(log P) (balanced tree)
      * 
      * @param time - departure time (HH:mm)

@@ -141,47 +141,38 @@ public class JourneyPlannerClass implements JourneyPlanner {
 	public int minTransfers(String origin, String destination) {
 		Station from = getStation(origin);
 		Station to = getStation(destination);
-		
-		if(from.getIndex() == to.getIndex())
+
+		if (from.getIndex() == to.getIndex())
 			return 0;
-		
+
 		Queue<Station> stationsQueue = new QueueInList<Station>();
 		stationsQueue.enqueue(from);
-		
+
 		boolean[] visited = new boolean[stations.size()];
 		visited[from.getIndex()] = true;
-		
-		Map<Integer, Integer> journeyEarliestStopIndex = new SepChainHashTable<>();
+
 		int transfers = 0;
-		
-		while(!stationsQueue.isEmpty()) {
+
+		while (!stationsQueue.isEmpty()) {
 			int steps = stationsQueue.size();
-			
-			for(int i = 0; i < steps; i++) {
+
+			for (int i = 0; i < steps; i++) {
 				Station station = stationsQueue.dequeue();
 				Iterator<Entry<DepartureKey, Journey>> journeysIt = station.departures();
-				
-				while(journeysIt.hasNext()) {
+
+				while (journeysIt.hasNext()) {
 					Journey journey = journeysIt.next().value();
 					int start = journey.positionOf(station.getIndex());
-					
-					Integer earliestStopIndex = journeyEarliestStopIndex.get(journey.getOrder());
-					
-					int end = (earliestStopIndex != null ? earliestStopIndex : journey.getNumberOfStops());
-					
-					if(start < end) {
-						journeyEarliestStopIndex.put(journey.getOrder(), start);
-						
-						for(int j = start + 1; j < end; j++) {
-							Station next = getStation(journey.getStop(j).name());
-							if(next.getIndex() > to.getIndex())
-								break;
-							if(next.getIndex() == to.getIndex())
-								return transfers;
-							if(!visited[next.getIndex()]) {
-								visited[next.getIndex()] = true;
-								stationsQueue.enqueue(next);
-							}
+
+					for (int j = start + 1; j < journey.getNumberOfStops(); j++) {
+						Station next = getStation(journey.getStop(j).name());
+						if (next.getIndex() > to.getIndex())
+							break;
+						if (next.getIndex() == to.getIndex())
+							return transfers;
+						if (!visited[next.getIndex()]) {
+							visited[next.getIndex()] = true;
+							stationsQueue.enqueue(next);
 						}
 					}
 
@@ -189,7 +180,7 @@ public class JourneyPlannerClass implements JourneyPlanner {
 			}
 			transfers++;
 		}
-		
+
 		return -1;
 	}
 
