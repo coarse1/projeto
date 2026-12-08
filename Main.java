@@ -17,8 +17,7 @@ import dataStructures.SinglyLinkedList;
  * of journeys and k the number of stops of a journey (the space is taken up by
  * the JourneyPlanner that main creates).
  *
- * authors: Andre Carneiro and Luis Fidalgo
- * ID: 74372_75129
+ * @author Andre Carneiro and Luis Fidalgo ID: 74372_75129
  */
 public class Main {
 	private static final File FILE = new File("JourneyPlanner.ser");
@@ -30,7 +29,7 @@ public class Main {
 	 * Time complexity (c = number of commands, k = stops of a journey,
 	 * P = departures of a station, S = stations, J = journeys):
 	 * best case O(1) (there is no network nor line definition);
-	 * average and worst case is O(S + J*k log P + c*(S + J*k log k + k log P + P log k))
+	 * average and worst case is O(S + J*k log P + c*(S + J*k^2 + k log P + P log k))
 	 *
 	 * @param args - arguments (the first one is the line definition file)
 	 */
@@ -51,7 +50,7 @@ public class Main {
 	 * Reads the commands and calls the matching method, until "quit".
 	 *
 	 * Time complexity: best case O(1) (the first command is quit);
-	 * average and worst case is O(c*(S + J*k log k + k log P + P log k))
+	 * average and worst case is O(c*(S + J*k^2 + k log P + P log k))
 	 *
 	 * @param in - Scanner
 	 * @param jp - journey planner
@@ -130,8 +129,7 @@ public class Main {
 	 * validates them (station, time, order) and writes the earliest journey,
 	 * or reports that there is no direct journey.
 	 *
-	 * Time complexity: best case O(1) (invalid input, or the first departure of the
-	 * origin is the answer); average and worst case O(P log k)
+	 * Time complexity: best case O(1) (invalid input); average and worst case O(P log k)
 	 *
 	 * @param in - Scanner
 	 * @param jp - journey Planner
@@ -183,7 +181,7 @@ public class Main {
 	 * Calculates the minimum number of transfers required to reach the destination, starting from the origin.
 	 * 
 	 * Temporal complexity:
-	 * best case O(1), otherwise O(S + J*k*log K)
+	 * best case O(1) (invalid input), average and worst case O(S + J*k^2)
 	 * 
 	 * @param in - Scanner
 	 * @param jp - Journey Planner
@@ -323,7 +321,7 @@ public class Main {
 	 * Reads the line definition file (number of stations followed by their
 	 * names) and creates a network with those stations.
 	 *
-	 * Time complexity: best case O(S); worst case O(S)
+	 * Time complexity: best case O(1) (when an error occurs); worst case O(S)
 	 * (each station is added in O(1) expected time)
 	 *
 	 * @param lineDefinition - name of the line definition file
