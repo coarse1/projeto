@@ -66,8 +66,9 @@ public interface JourneyPlanner extends Serializable {
 	 * Finds the journey with the earliest departure, at or after the given time, that goes from the origin to
 	 * the destination. Ties are broken by the journey that has been in the system for longer.
 	 *
-	 * Time complexity (k = stops of a journey, P = departures of the origin): best case O(1) (the first departure is
-	 * the answer); worst case O(P*log k) (every departure is visited and the destination is searched among k stops).
+	 * Time complexity (k = stops of a journey, P = departures of the origin): 
+	 * best case O(1) (origin has zero or 1 departures);
+	 * worst case O(P*log k) (every departure is visited and the destination is searched among k stops).
 	 *
 	 * @param origin - name of the origin station
 	 * @param destination - name of the destination station
@@ -82,7 +83,7 @@ public interface JourneyPlanner extends Serializable {
 	 * been in the system for longer.
 	 *
 	 * Time complexity (k = stops of a journey, P = departures of the origin):
-	 * best case O(1) (no departures before the end of the interval);
+	 * best case O(1) (origin has no departures);
 	 * worst case O(P*log k) (every departure is inside the interval).
 	 *
 	 * @param origin - name of the origin station
@@ -106,18 +107,18 @@ public interface JourneyPlanner extends Serializable {
 	/**
 	 * Calculates the minimum number of transfers required to travel between two stations
 	 * with name "origin" and name "destination". A transfer happens when, to reach a certain station, 
-	 * you must hop from one journey to another, at a station where both journeys stop.
+	 * a passenger must switch from one journey to another, at a station where both journeys stop.
 	 * 
 	 * If it is possible to reach "destination" on a single Journey, that means zero transfers are required. 
 	 * 
 	 * If "destination" is impossible to reach from "origin", returns -1.
 	 * 
 	 * Temporal complexity:
-	 * best case O(1), otherwise O(S + J * k * log k)
+	 * best case O(1), otherwise O(S + J * k^2)
 	 * 
 	 * @param origin - name of the origin station
 	 * @param destination - name of the destination station
-	 * @return the minimum amount of transfers to reach "destination", starting from "origin" or -1 if "destination" is
+	 * @return the minimum number of transfers to reach "destination", starting from "origin" or -1 if "destination" is
 	 * unreachable from "origin"
 	 */
 	int minTransfers(String origin, String destination);
