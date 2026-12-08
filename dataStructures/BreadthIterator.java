@@ -22,7 +22,7 @@ class BreadthIterator<E> implements Iterator<E> {
 	 * 
 	 * Temporal complexity: O(1)
 	 * 
-	 * @param root
+	 * @param root of the tree
 	 */
 	BreadthIterator(BTNode<E> root){
 		this.root = root;
@@ -30,8 +30,11 @@ class BreadthIterator<E> implements Iterator<E> {
 	}
 
 	/**
+	 * Checks if there is a next element
+	 * 
 	 * Temporal complexity: O(1)
 	 * 
+	 * @return true if there is a next element, false if not
 	 */
 	@Override
 	public boolean hasNext() {
@@ -39,8 +42,13 @@ class BreadthIterator<E> implements Iterator<E> {
 	}
 
 	/**
+	 * Returns the next element of the iteration.
+	 * Throws an exception if there is no next element
+	 * 
 	 * Temporal Complexity: O(1)
 	 * 
+	 * @return the next E element in the iteration
+	 * @throws NoSuchElementException if there is no next element 
 	 */
 	@Override
 	public E next() throws NoSuchElementException {
@@ -55,6 +63,8 @@ class BreadthIterator<E> implements Iterator<E> {
 	}
 
 	/**
+	 * Rewinds to the start of the iteration
+	 * 
 	 * Temporal complexity: O(1) - addLast is O(1) for a linked list
 	 * 
 	 */

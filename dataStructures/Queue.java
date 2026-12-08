@@ -13,30 +13,30 @@ import java.io.Serializable;
 public interface Queue <E> extends Serializable {
     /**
      * Returns true iff the queue contains no elements.
-     * @return
+     * @return true if the queue is empty, otherwise false
      */
     boolean isEmpty( );
 
     /**
      * Returns the number of elements in the queue.
-     * @return
+     * @return the size of the queue
      */
     int size( );
 
     /**
      * Inserts the specified element at the rear of the queue.
-     * @param element
+     * @param element - the element to be inserted
      */
     void enqueue( E element );
 
     /**
      * Returns the element at the front of the queue.
-     * @return
+     * @return the element at the front of the queue
      */
     E peek();
     /**
      * Removes and returns the element at the front of the queue.
-     * @return
+     * @return the element that was at the front of the queue, and was removed
      */
     E dequeue( );
 }

@@ -75,8 +75,8 @@ public class JourneyClass implements Journey {
 	 *
 	 * Time complexity: best case O(1); worst case O(1) (compares the identifiers).
 	 *
-	 * @param other   the reference object with which to compare.
-	 * @return
+	 * @param other - the reference object with which to compare.
+	 * @return true if the given object is a Journey with the same ID, otherwise false
 	 */
 	@Override
 	public boolean equals(Object other) {

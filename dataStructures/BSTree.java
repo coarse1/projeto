@@ -35,7 +35,15 @@ public class BSTree<K extends Comparable<K>, V> extends BTree<Entry<K, V>> imple
 		private static final long serialVersionUID = 1L;
 
 		/**
-		 * Temporal complexity O(1)
+		 * Compares two keys and returns a number representing the comparison.
+		 * A negative integer if a < b, a positive integer if a > b, and 0 if a == b
+		 * 
+		 * Temporal complexity: assumed O(1) - depends on how the comparison is coded
+		 * 
+		 * 
+		 * @param a - a given key
+		 * @param b - a given key
+		 * @return a number representing the comparison, a negative integer, positive integer or 0
 		 */
 		public int compare(K a, K b) {
 			return a.compareTo(b);
@@ -75,7 +83,7 @@ public class BSTree<K extends Comparable<K>, V> extends BTree<Entry<K, V>> imple
 	 *
 	 *
 	 * @return entry with the smallest key
-	 * @throws EmptyMapException
+	 * @throws EmptyMapException if the tree is empty
 	 */
 	public Entry<K, V> minEntry() {
 		if (isEmpty())
@@ -92,7 +100,7 @@ public class BSTree<K extends Comparable<K>, V> extends BTree<Entry<K, V>> imple
 	 * completely skewed to the right
 	 *
 	 * @return entry with the largest key
-	 * @throws EmptyMapException
+	 * @throws EmptyMapException if the tree is empty
 	 */
 	public Entry<K, V> maxEntry() {
 		if (isEmpty())
@@ -229,6 +237,8 @@ public class BSTree<K extends Comparable<K>, V> extends BTree<Entry<K, V>> imple
 	 * Returns a breadth iterator.
 	 * 
 	 * Temporal complexity: O(1)
+	 * 
+	 * @return breadth-first iterator of the entries in the tree
 	 */
 	Iterator<Entry<K, V>> iteratorLevel() {
 		return new BreadthIterator<>((BTNode<Entry<K, V>>) root);
@@ -244,11 +254,12 @@ public class BSTree<K extends Comparable<K>, V> extends BTree<Entry<K, V>> imple
 	 * As readObject in LinkedTree has complexity of O(n), using addElem in its
 	 * interior yields a temporal complexity for readObject of:
 	 * 
-	 * O(n) in the best case, O(n log n) in the average case O(n^2) in the worst
+	 * O(n log n) in the best and average case O(n^2) in the worst
 	 * case
 	 * 
 	 * Used inside readObject
 	 * 
+	 * @param element to be added
 	 */
 	void addElem(Entry<K, V> element) {
 		put(element.key(), element.value());
@@ -263,6 +274,9 @@ public class BSTree<K extends Comparable<K>, V> extends BTree<Entry<K, V>> imple
 	 * interior yields a temporal complexity for writeObject of O(n).
 	 * 
 	 * Used inside writeObject.
+	 * 
+	 * @param oos output stream to write the comparator to
+	 * @throws IOException - if an IO error occurs
 	 */
 	void writeData(ObjectOutputStream oos) throws IOException {
 		oos.writeObject(comparator);
@@ -274,6 +288,10 @@ public class BSTree<K extends Comparable<K>, V> extends BTree<Entry<K, V>> imple
 	 * Temporal complexity: O(1)
 	 * 
 	 * Used inside readObject.
+	 * 
+	 * @param ois input stream to read the comparator from
+	 * @throws IOException - if an IO error occurs
+	 * @throws ClassNotFoundException - if the comparator class cannot be found
 	 */
 	@SuppressWarnings("unchecked")
 	void readData(ObjectInputStream ois) throws IOException, ClassNotFoundException {

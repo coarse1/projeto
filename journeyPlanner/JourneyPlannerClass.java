@@ -16,7 +16,7 @@ import dataStructures.SepChainHashTable;
  * - line: list of the stations, in order;
  * - stations: hash table name (lower case) -> station;
  * - journeys: hash table identifier (lower case) -> journey;
- *  - in each station, a sorted map (BSTree) with the journeys that depart from it, ordered by departure time and
+ *  - in each station, a sorted map (AVLTree) with the journeys that depart from it, ordered by departure time and
  *  insertion order.
  *
  * Space complexity: O(S + J*k), where S is the number of stations, J the number of journeys and k the number of stops
@@ -166,6 +166,7 @@ public class JourneyPlannerClass implements JourneyPlanner {
 					int start = journey.positionOf(station.getIndex());
 					
 					Integer earliestStopIndex = journeyEarliestStopIndex.get(journey.getOrder());
+					
 					int end = (earliestStopIndex != null ? earliestStopIndex : journey.getNumberOfStops());
 					
 					if(start < end) {
@@ -207,8 +208,8 @@ public class JourneyPlannerClass implements JourneyPlanner {
 	 * Inserts the departures of the journey (every stop except the last, which has no departure) in the sorted maps of
 	 * the stations.
 	 *
-	 * Time complexity (k = stops of the journey, P = departures of a station): best case O(k); worst case O(k*P)
-	 * (degenerate trees); on average O(k log P).
+	 * Time complexity (k = stops of the journey, P = departures of a station): best case O(k); 
+	 * worst case and average case is O(k log P) (balanced tree)
 	 *
 	 * @param journey - the journey
 	 */
@@ -275,8 +276,8 @@ public class JourneyPlannerClass implements JourneyPlanner {
 	 * Time complexity: best case O(S + J*k); worst case O(S + J*k) (every station and every journey, with its stops,
 	 * is written).
 	 *
-	 * @param oos - output stream
-	 * @throws IOException
+	 * @param oos - ObjectOutputStream
+	 * @throws IOException if an IO error occurs
 	 */
 	@Serial
 	private void writeObject(ObjectOutputStream oos) throws IOException {
@@ -290,22 +291,22 @@ public class JourneyPlannerClass implements JourneyPlanner {
 
 
 		oos.writeInt(journeys.size());
-		Iterator<String> keys = journeys.keys();
-		while (keys.hasNext()) {
-			String key = keys.next();
-			oos.writeObject(key);
-			oos.writeObject(journeys.get(key));
+		Iterator<Entry<String, Journey>> itJ = journeys.iterator();
+		while (itJ.hasNext()) {
+			Entry<String,Journey> entry = itJ.next();
+			oos.writeObject(entry.key());
+			oos.writeObject(entry.value());
 		}
 	}
 
 	/**
 	 * Reads the line and the journeys and rebuilds the stations and the sorted maps of departures.
 	 *
-	 * Time complexity: best case O(S + J*k); worst case O(S + J*k*P) (degenerate trees); on average O(S + J*k log P).
+	 * Time complexity: best case O(S + J*k); worst case and average case is O(S + J*k log P) (balanced tree)
 	 *
-	 * @param ois
-	 * @throws IOException
-	 * @throws ClassNotFoundException
+	 * @param ois - ObjectInputStream
+	 * @throws IOException if an IO error occurs
+	 * @throws ClassNotFoundException if the class of an object cannot be found
 	 */
 	@Serial
 	private void readObject(ObjectInputStream ois) throws IOException, ClassNotFoundException {

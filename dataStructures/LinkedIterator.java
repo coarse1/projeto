@@ -24,11 +24,11 @@ class LinkedIterator<E> implements Iterator<E> {
 	LinkedNode<E> nextToReturn;
 
 	/**
-	 * SinglyIterator constructor
+	 * Constructor.
 	 *
 	 * Time complexity: best case O(1); worst case O(1)
 	 *
-	 * @param first - Node with the first element of the iteration
+	 * @param first - first node of the list
 	 */
 	public LinkedIterator(LinkedNode<E> first) {
 		this.first = first;
@@ -67,7 +67,7 @@ class LinkedIterator<E> implements Iterator<E> {
 	}
 
 	/**
-	 * Restarts the iteration: the next call to next returns the first element again
+	 * Restarts the iteration: next returns the first element again
 	 * (if the list is not empty).
 	 *
 	 * Time complexity: best case O(1); worst case O(1) (only one assignment).

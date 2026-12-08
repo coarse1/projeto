@@ -73,10 +73,10 @@ abstract class LinkedTree<E> implements Serializable {
     /**
      * 
      * Serializes the linked tree.
-     * Temporal complexity: assumed O(n) - depends on the implementation of writeData
+     * Temporal complexity: assumed O(n) - depends on the implementation of writeData and the traversal of the iterator
      * 
-     * @param oos
-     * @throws IOException
+     * @param oos - ObjectOutputStream
+     * @throws IOException if there is an IO error
      */
     @Serial
     private void writeObject(ObjectOutputStream oos) throws IOException {
@@ -92,11 +92,11 @@ abstract class LinkedTree<E> implements Serializable {
     // MANUAL DESERIALIZATION
     /**
      * Deserializes the linked tree.
-     * Temporal complexity: assumed O(n) - depends on the implementation of addElem
+     * Temporal complexity: assumed O(n) - depends on the implementation of readData and addElem
      * 
-     * @param ois
-     * @throws IOException
-     * @throws ClassNotFoundException
+     * @param ois - ObjectInputStream
+     * @throws IOException if there is an IO error
+     * @throws ClassNotFoundException if there is a class not found exception
      */
     @Serial
     private void readObject(ObjectInputStream ois) throws IOException, ClassNotFoundException {

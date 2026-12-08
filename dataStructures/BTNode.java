@@ -31,7 +31,7 @@ class BTNode<E> implements InfoNode<E>, Serializable {
 	 * 
 	 * Temporal complexity: O(1)
 	 * 
-	 * @param elem
+	 * @param elem - element to be stored in the node
 	 */
 	BTNode(E elem) {
 		this(elem, null, null, null);
@@ -43,8 +43,8 @@ class BTNode<E> implements InfoNode<E>, Serializable {
 	 * Temporal complexity: O(1)
 	 * 
 	 * 
-	 * @param elem
-	 * @param parent
+	 * @param elem - element to be stored in the node
+	 * @param parent - the node's parent
 	 */
 	BTNode(E elem, BTNode<E> parent) {
 		this(elem, parent, null, null);
@@ -55,10 +55,10 @@ class BTNode<E> implements InfoNode<E>, Serializable {
 	 * 
 	 * Temporal complexity: O(1)
 	 * 
-	 * @param elem
-	 * @param parent
-	 * @param leftChild
-	 * @param rightChild
+	 * @param elem - element to be stored in the node
+	 * @param parent - the node's parent
+	 * @param leftChild - left child of the node
+	 * @param rightChild - right child of the node
 	 */
 	BTNode(E elem, BTNode<E> parent, BTNode<E> leftChild, BTNode<E> rightChild) {
 		element = elem;
@@ -72,7 +72,7 @@ class BTNode<E> implements InfoNode<E>, Serializable {
 	 * 
 	 * Temporal complexity: O(1)
 	 * 
-	 * @return element
+	 * @return element in the node
 	 */
 	public E getElement() {
 		return element;
@@ -83,7 +83,7 @@ class BTNode<E> implements InfoNode<E>, Serializable {
 	 * 
 	 * Temporal complexity: O(1)
 	 * 
-	 * @return leftChild
+	 * @return left child of the node
 	 */
 	InfoNode<E> getLeftChild() {
 		return leftChild;
@@ -94,7 +94,7 @@ class BTNode<E> implements InfoNode<E>, Serializable {
 	 * 
 	 * Temporal complexity: O(1)
 	 * 
-	 * @return rightChild
+	 * @return right child of the node
 	 */
 	InfoNode<E> getRightChild() {
 		return rightChild;
@@ -105,7 +105,7 @@ class BTNode<E> implements InfoNode<E>, Serializable {
 	 * 
 	 * Temporal complexity: O(1)
 	 * 
-	 * @return parent
+	 * @return parent of the node
 	 */
 	InfoNode<E> getParent() {
 		return parent;
@@ -116,7 +116,7 @@ class BTNode<E> implements InfoNode<E>, Serializable {
 	 * 
 	 * Temporal complexity: O(1)
 	 * 
-	 * @param elem
+	 * @param elem - element the node is to be set to
 	 */
 	public void setElement(E elem) {
 		element = elem;
@@ -127,7 +127,7 @@ class BTNode<E> implements InfoNode<E>, Serializable {
 	 * 
 	 * Temporal complexity: O(1)
 	 * 
-	 * @param node
+	 * @param node - node that is to be set as the left child of this node
 	 */
 	void setLeftChild(InfoNode<E> node) {
 		leftChild = node;
@@ -138,7 +138,7 @@ class BTNode<E> implements InfoNode<E>, Serializable {
 	 * 
 	 * Temporal complexity: O(1)
 	 * 
-	 * @param node
+	 * @param node - node that is to be set as the right child of this node
 	 */
 	void setRightChild(InfoNode<E> node) {
 		rightChild = node;
@@ -149,18 +149,22 @@ class BTNode<E> implements InfoNode<E>, Serializable {
 	 * 
 	 * Temporal complexity: O(1)
 	 * 
-	 * @param node
+	 * @param node - node that is to be set as the parent of this node
 	 */
 	void setParent(InfoNode<E> node) {
 		parent = node;
 	}
 
 	/**
-	 * Temporal complexity: best case O(1), worst case O(n)
-	 * 
-	 * O(1) if this is a leaf node. Worst case, O(n) where n is the total number of child nodes
 	 * 
 	 * Returns the height of the subtree rooted at this node.
+	 * Temporal complexity:
+	 * 
+	 * Best case O(1) if this is a leaf node. Average and worst case is O(n) where n is 
+	 * the number of nodes in the subtree rooted at this node.
+	 * 
+	 * 
+	 * @return height of the subtree rooted at this node
 	 */
 	int getHeight() {
 		if (leftChild == null && rightChild == null)
@@ -175,12 +179,14 @@ class BTNode<E> implements InfoNode<E>, Serializable {
 	}
 
 	/**
+	 * Returns the node that is further left from this node.
+	 * 
 	 * Temporal complexity: best case O(1), worst case O(n), average case O(log n)
 	 * 
 	 * O(1) if this is the leftmost node, O(n) if the tree is completely skewed to the left.
 	 * 
 	 * 
-	 * @return the leftmost element
+	 * @return the leftmost node
 	 */
 	BTNode<E> furtherLeftElement() {
 		BTNode<E> node = this;
@@ -190,11 +196,14 @@ class BTNode<E> implements InfoNode<E>, Serializable {
 	}
 
 	/**
+	 * 
+	 * Returns the node that is further right from this node.
+	 * 
 	 * Temporal complexity: best case O(1), worst case O(n), average case O(log n)
 	 * 
 	 * O(1) if this is the rightmost node, O(n) if the tree is completely skewed to the right
 	 * 
-	 * @return the rightmost element
+	 * @return the rightmost node
 	 */
 	BTNode<E> furtherRightElement() {
 		BTNode<E> node = this;

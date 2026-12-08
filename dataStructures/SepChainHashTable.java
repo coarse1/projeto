@@ -5,7 +5,8 @@ import java.io.*;
 /**
  * SepChain Hash Table
  * 
- * Spatial complexity: O(n) where n is the number of elements. (the table resizes and rehashes dynamically.)
+ * Spatial complexity: O(n + m) where n is the number of elements, and m is the capacity of the table. 
+ * (the table resizes and rehashes dynamically.)
  * 
  * @author AED Team
  * @version 1.0
@@ -38,6 +39,7 @@ public class SepChainHashTable<K, V> extends HashTable<K, V> {
 	 * 
 	 * Temporal complexity: O(capacity)
 	 * 
+	 * @param capacity of the table
 	 */
 	public SepChainHashTable(int capacity) {
 		super();
@@ -49,7 +51,7 @@ public class SepChainHashTable<K, V> extends HashTable<K, V> {
 	 * Complexity will be O(capacity).
 	 * 
 	 * 
-	 * @param capacity
+	 * @param capacity of the table
 	 * @return table with the given capacity
 	 */
 	@SuppressWarnings({"unchecked", "rawtypes"})
@@ -65,6 +67,8 @@ public class SepChainHashTable<K, V> extends HashTable<K, V> {
 	}
 
 	/**
+	 * Rehashes the table.
+	 * 
 	 * Temporal complexity: O(maxSize * FACTOR) + O(n) = O(size) + O(n) = O(n) + O(n) = O(n)
 	 * 
 	 * In the best and average case: O(n)
@@ -87,7 +91,7 @@ public class SepChainHashTable<K, V> extends HashTable<K, V> {
 	 * 
 	 * Temporal complexity: O(1)
 	 * 
-	 * @param key
+	 * @param key to be hashed
 	 * @return hash value of the given key
 	 */
 	int hash(K key) {
@@ -171,7 +175,7 @@ public class SepChainHashTable<K, V> extends HashTable<K, V> {
 	 *
 	 * @param key whose entry is to be removed from the map
 	 * @return previous value associated with the key, or null if the dictionary
-	 *         does not an entry with that key
+	 *         does not have an entry with that key
 	 */
 	@Override
 	public V remove(K key) {
@@ -193,7 +197,7 @@ public class SepChainHashTable<K, V> extends HashTable<K, V> {
 	 * Temporal complexity:
 	 * 
 	 * O(1) in the average and best case
-	 * O(n) in the worst case - if it needs to traverse the whole table in search of a valid set of entries
+	 * O(m) in the worst case - if it needs to traverse the whole table in search of a valid set of entries
 	 *
 	 * @return iterator of the entries in the dictionary
 	 */
@@ -207,6 +211,8 @@ public class SepChainHashTable<K, V> extends HashTable<K, V> {
 	 * 
 	 * Temporal complexity: O(1)
 	 * 
+	 * @param oos - ObjectOutputStream
+	 * @throws IOException if there is an IO error
 	 */
 	void writeData(ObjectOutputStream oos) throws IOException {
 		oos.writeInt(table.length);
@@ -229,6 +235,10 @@ public class SepChainHashTable<K, V> extends HashTable<K, V> {
 	 * O(n) + O(n) = O(n) in the average case
 	 * O(n^2) + O(n) = O(n^2) in the worst case - or O(n^3) if a rehash is necessary
 	 * 
+	 * 
+	 * @param ois - ObjectInputStream
+	 * @throws IOException if there is an IO error
+	 * @throws ClassNotFoundException if there is a class not found exception
 	 */
 	@SuppressWarnings({"unchecked", "rawtypes"})
 	void readData(ObjectInputStream ios) throws IOException, ClassNotFoundException {
