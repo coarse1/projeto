@@ -16,16 +16,16 @@ public interface SortedMap<K extends Comparable<K>, V> extends Map<K, V> {
 	/**
 	 * Returns the entry with the smallest key in the dictionary.
 	 *
-	 * @return
-	 * @throws EmptyMapException
+	 * @return the entry with the smallest key
+	 * @throws EmptyMapException if the map is empty
 	 */
 	Entry<K, V> minEntry() throws EmptyMapException;
 
 	/**
 	 * Returns the entry with the largest key in the dictionary.
 	 *
-	 * @return
-	 * @throws EmptyMapException
+	 * @return the entry with the largest key
+	 * @throws EmptyMapException if the map is empty
 	 */
 	Entry<K, V> maxEntry() throws EmptyMapException;
 

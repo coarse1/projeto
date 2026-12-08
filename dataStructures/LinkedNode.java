@@ -9,14 +9,17 @@ package dataStructures;
  */
 interface LinkedNode<E> extends InfoNode<E> {
     /**
+     * Returns the "next" node that this node points to
      *
-     * @return
+     * @return the "next" node 
      */
     LinkedNode<E> getNext( );
 
     /**
+     * 
+     * Sets the "next" node that this node points to.
      *
-     * @param newNext
+     * @param newNext - the new "next" node
      */
     void setNext(LinkedNode<E> newNext);
 }

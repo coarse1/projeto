@@ -12,7 +12,9 @@ import java.io.Serializable;
 public interface Node<E> extends Serializable {
     /**
      *
-     * @return the element
+     * Returns the element inside the node.
+     *
+     * @return E element in the node
      */
     E getElement();
 }

@@ -15,14 +15,14 @@ import dataStructures.exceptions.NoSuchElementException;
 class BreadthIterator<E> implements Iterator<E> {
 
 	private final BTNode<E> root;
-	private List<BTNode<E>> queue;
+	private Queue<BTNode<E>> queue;
 
 	/**
 	 * Constructor
 	 * 
 	 * Temporal complexity: O(1)
 	 * 
-	 * @param root
+	 * @param root of the tree
 	 */
 	BreadthIterator(BTNode<E> root){
 		this.root = root;
@@ -30,8 +30,11 @@ class BreadthIterator<E> implements Iterator<E> {
 	}
 
 	/**
+	 * Checks if there is a next element
+	 * 
 	 * Temporal complexity: O(1)
 	 * 
+	 * @return true if there is a next element, false if not
 	 */
 	@Override
 	public boolean hasNext() {
@@ -39,29 +42,36 @@ class BreadthIterator<E> implements Iterator<E> {
 	}
 
 	/**
+	 * Returns the next element of the iteration.
+	 * Throws an exception if there is no next element
+	 * 
 	 * Temporal Complexity: O(1)
 	 * 
+	 * @return the next E element in the iteration
+	 * @throws NoSuchElementException if there is no next element 
 	 */
 	@Override
 	public E next() throws NoSuchElementException {
 		if(!hasNext())
 			throw new NoSuchElementException();
-		BTNode<E> node = queue.removeFirst();
+		BTNode<E> node = queue.dequeue();
 		if(node.getLeftChild() != null)
-			queue.addLast((BTNode<E>) node.getLeftChild());
+			queue.enqueue((BTNode<E>) node.getLeftChild());
 		if(node.getRightChild() != null)
-			queue.addLast((BTNode<E>) node.getRightChild());
+			queue.enqueue((BTNode<E>) node.getRightChild());
 		return node.getElement();
 	}
 
 	/**
+	 * Rewinds to the start of the iteration
+	 * 
 	 * Temporal complexity: O(1) - addLast is O(1) for a linked list
 	 * 
 	 */
 	@Override
 	public void rewind() {
-		queue = new SinglyLinkedList<>();
+		queue = new QueueInList<>();
 		if(root != null)
-			queue.addLast(root);
+			queue.enqueue(root);
 	}
 }

@@ -26,7 +26,7 @@ public class SetLinkedList<E> extends LinkedList<E> implements Set<E> {
 	 *
 	 * Temporal complexity: best case: O(1), worst case: O(n)
 	 *
-	 * @param element
+	 * @param element to get
 	 * @return an element in the set equals to a specified element, or null
 	 *         otherwise
 	 */
@@ -55,7 +55,7 @@ public class SetLinkedList<E> extends LinkedList<E> implements Set<E> {
 	 * 
 	 * Temporal complexity: best case: O(1), worst case: O(n)
 	 *
-	 * @param element
+	 * @param element to be checked
 	 * @return true if contains the given element
 	 */
 	@Override
@@ -88,7 +88,7 @@ public class SetLinkedList<E> extends LinkedList<E> implements Set<E> {
 	 *
 	 * Temporal complexity: best case: O(1), worst case: O(n)
 	 *
-	 * @param element to be added
+	 * @param element to use as replacement
 	 * @return old element, otherwise null
 	 */
 	@Override

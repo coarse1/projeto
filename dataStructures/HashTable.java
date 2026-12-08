@@ -8,7 +8,8 @@ import java.io.Serial;
 /**
  * Hash Table
  * 
- * Spatial complexity: O(n) where n is the number of elements (the hash table resizes and rehashes dynamically.)
+ * Spatial complexity: O(n + m) where n is the number of elements, and m is the capacity of the table. 
+ * (the table resizes and rehashes dynamically.)
  * 
  * @author AED Team
  * @version 1.0
@@ -42,11 +43,11 @@ abstract class HashTable<K, V> implements Map<K, V> {
 
 	/**
 	 * Returns a prime number that is not less than the specified number; or zero if
-	 * all such primes are greater than Integer.MAX VALUE.
+	 * all such primes are greater than Integer.MAX_VALUE.
 	 * 
 	 * Temporal complexity: O(1) (constant number of elements in the PRIMES array)
 	 * 
-	 * @param number
+	 * @param number to use as lower limit
 	 * @return next prime larger or equal to the given number or zero if all such
 	 *         primes are greater than Integer.MAX_VALUE
 	 */
@@ -67,6 +68,9 @@ abstract class HashTable<K, V> implements Map<K, V> {
 		return prime;
 	}
 
+	/**
+	 * An array with all the possible primes to use for table construction
+	 */
 	protected static final int[] PRIMES = { 11, 17, 19, 31, 47, 73, 113, 181, 277, 421, 643, 967, 1451, 2179, 3299,
 			4951, 7433, 11173, 16763, 25163, 37747, 56671, 85009, 127529, 191299, 287003, 430517, 645787, 968689,
 			1453043, 2179571, 3269377, 4904077, 7356119, 11034223, 16551361, 24827059, 37240597, 55860923, 83791441,
@@ -134,7 +138,7 @@ abstract class HashTable<K, V> implements Map<K, V> {
 	 *
 	 * @param key whose entry is to be removed from the map
 	 * @return previous value associated with the key, or null if the map does not
-	 *         an entry with that key
+	 *         have an entry with that key
 	 */
 	public abstract V remove(K key);
 
@@ -149,10 +153,10 @@ abstract class HashTable<K, V> implements Map<K, V> {
 	/**
 	 * Serializes the hash table.
 	 * 
-	 * Temporal complexity: assumed O(n) - depends on the implementation of writeData
+	 * Temporal complexity: assumed O(n + m) - depends on the implementation of writeData
 	 * 
-	 * @param oos
-	 * @throws IOException
+	 * @param oos - ObjectOutputStream
+	 * @throws IOException if there is an IO error
 	 */
 	@Serial
 	private void writeObject(ObjectOutputStream oos) throws IOException {
@@ -169,11 +173,11 @@ abstract class HashTable<K, V> implements Map<K, V> {
 	/**
 	 * Deserializes the hash table.
 	 * 
-	 * Temporal complexity: assumed O(n) - depends on the implementation of put and readData
+	 * Temporal complexity: assumed O(n + m) - depends on the implementation of put and readData
 	 * 
-	 * @param ois
-	 * @throws IOException
-	 * @throws ClassNotFoundException
+	 * @param ois - ObjectInputStream
+	 * @throws IOException if there is an IO error
+	 * @throws ClassNotFoundException if there is a class not found exception
 	 */
 	@Serial
 	private void readObject(ObjectInputStream ois) throws IOException, ClassNotFoundException {

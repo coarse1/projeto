@@ -7,6 +7,8 @@ import java.io.*;
 
 import dataStructures.Map;
 import dataStructures.Map.Entry;
+import dataStructures.Queue;
+import dataStructures.QueueInList;
 import dataStructures.SepChainHashTable;
 
 /**
@@ -14,7 +16,7 @@ import dataStructures.SepChainHashTable;
  * - line: list of the stations, in order;
  * - stations: hash table name (lower case) -> station;
  * - journeys: hash table identifier (lower case) -> journey;
- *  - in each station, a sorted map (BSTree) with the journeys that depart from it, ordered by departure time and
+ *  - in each station, a sorted map (AVLTree) with the journeys that depart from it, ordered by departure time and
  *  insertion order.
  *
  * Space complexity: O(S + J*k), where S is the number of stations, J the number of journeys and k the number of stops
@@ -47,7 +49,7 @@ public class JourneyPlannerClass implements JourneyPlanner {
 	@Override
 	public void addStation(String name) {
 		line.addLast(name);
-		stations.put(name.toLowerCase(), new Station(name, line.size()));
+		stations.put(name.toLowerCase(), new Station(name, stations.size()));
 	}
 
 	@Override
@@ -92,7 +94,7 @@ public class JourneyPlannerClass implements JourneyPlanner {
 				int start = journey.positionOf(from.getIndex());
 				int end = journey.positionOf(to.getIndex());
 				if(start >= 0 && end>=0 && start < end)
-					return makeTrip(journey, journey.positionOf(from.getIndex()), end);
+					return makeTrip(journey, start, end);
 			}
 		}
 		return null;
@@ -116,7 +118,7 @@ public class JourneyPlannerClass implements JourneyPlanner {
 				int start = journey.positionOf(from.getIndex());
 				int end = journey.positionOf(to.getIndex());
 				if(start >= 0 && end>=0 && start < end) {
-					Trip trip = makeTrip(journey, journey.positionOf(from.getIndex()), end);
+					Trip trip = makeTrip(journey, start, end);
 					if(isBetter(trip, best))
 						best = trip;
 				}
@@ -134,6 +136,62 @@ public class JourneyPlannerClass implements JourneyPlanner {
 			getStation(stop.name()).removeDeparture(stop.departure(), journey.getOrder());
 		}
 	}
+	
+	@Override
+	public int minTransfers(String origin, String destination) {
+		Station from = getStation(origin);
+		Station to = getStation(destination);
+		
+		if(from.getIndex() == to.getIndex())
+			return 0;
+		
+		Queue<Station> stationsQueue = new QueueInList<Station>();
+		stationsQueue.enqueue(from);
+		
+		boolean[] visited = new boolean[stations.size()];
+		visited[from.getIndex()] = true;
+		
+		Map<Integer, Integer> journeyEarliestStopIndex = new SepChainHashTable<>();
+		int transfers = 0;
+		
+		while(!stationsQueue.isEmpty()) {
+			int steps = stationsQueue.size();
+			
+			for(int i = 0; i < steps; i++) {
+				Station station = stationsQueue.dequeue();
+				Iterator<Entry<DepartureKey, Journey>> journeysIt = station.departures();
+				
+				while(journeysIt.hasNext()) {
+					Journey journey = journeysIt.next().value();
+					int start = journey.positionOf(station.getIndex());
+					
+					Integer earliestStopIndex = journeyEarliestStopIndex.get(journey.getOrder());
+					
+					int end = (earliestStopIndex != null ? earliestStopIndex : journey.getNumberOfStops());
+					
+					if(start < end) {
+						journeyEarliestStopIndex.put(journey.getOrder(), start);
+						
+						for(int j = start + 1; j < end; j++) {
+							Station next = getStation(journey.getStop(j).name());
+							if(next.getIndex() > to.getIndex())
+								break;
+							if(next.getIndex() == to.getIndex())
+								return transfers;
+							if(!visited[next.getIndex()]) {
+								visited[next.getIndex()] = true;
+								stationsQueue.enqueue(next);
+							}
+						}
+					}
+
+				}
+			}
+			transfers++;
+		}
+		
+		return -1;
+	}
 
 	/**
 	 * Returns the station with the given name (case-insensitive).
@@ -150,8 +208,8 @@ public class JourneyPlannerClass implements JourneyPlanner {
 	 * Inserts the departures of the journey (every stop except the last, which has no departure) in the sorted maps of
 	 * the stations.
 	 *
-	 * Time complexity (k = stops of the journey, P = departures of a station): best case O(k); worst case O(k*P)
-	 * (degenerate trees); on average O(k log P).
+	 * Time complexity (k = stops of the journey, P = departures of a station): best case O(k); 
+	 * worst case and average case is O(k log P) (balanced tree)
 	 *
 	 * @param journey - the journey
 	 */
@@ -218,8 +276,8 @@ public class JourneyPlannerClass implements JourneyPlanner {
 	 * Time complexity: best case O(S + J*k); worst case O(S + J*k) (every station and every journey, with its stops,
 	 * is written).
 	 *
-	 * @param oos - output stream
-	 * @throws IOException
+	 * @param oos - ObjectOutputStream
+	 * @throws IOException if an IO error occurs
 	 */
 	@Serial
 	private void writeObject(ObjectOutputStream oos) throws IOException {
@@ -233,22 +291,22 @@ public class JourneyPlannerClass implements JourneyPlanner {
 
 
 		oos.writeInt(journeys.size());
-		Iterator<String> keys = journeys.keys();
-		while (keys.hasNext()) {
-			String key = keys.next();
-			oos.writeObject(key);
-			oos.writeObject(journeys.get(key));
+		Iterator<Entry<String, Journey>> itJ = journeys.iterator();
+		while (itJ.hasNext()) {
+			Entry<String,Journey> entry = itJ.next();
+			oos.writeObject(entry.key());
+			oos.writeObject(entry.value());
 		}
 	}
 
 	/**
 	 * Reads the line and the journeys and rebuilds the stations and the sorted maps of departures.
 	 *
-	 * Time complexity: best case O(S + J*k); worst case O(S + J*k*P) (degenerate trees); on average O(S + J*k log P).
+	 * Time complexity: best case O(S + J*k); worst case and average case is O(S + J*k log P) (balanced tree)
 	 *
-	 * @param ois
-	 * @throws IOException
-	 * @throws ClassNotFoundException
+	 * @param ois - ObjectInputStream
+	 * @throws IOException if an IO error occurs
+	 * @throws ClassNotFoundException if the class of an object cannot be found
 	 */
 	@Serial
 	private void readObject(ObjectInputStream ois) throws IOException, ClassNotFoundException {

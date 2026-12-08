@@ -1,8 +1,7 @@
 package journeyPlanner;
 
-import java.io.Serializable;  
+import java.io.Serializable;   
 
-import dataStructures.Iterator;
 
 /**
  * Journey of the network: identifier, insertion order and stops, in the order of
@@ -52,8 +51,7 @@ public interface Journey extends Serializable {
 	/**
 	 * Returns the position of the stop of the journey at the given station.
 	 *
-	 * Time complexity: best case O(1) (it is the first stop); worst case O(k)
-	 * (it is the last stop or the journey does not stop there: every stop is checked)
+	 * Time complexity: best case O(1); worst and average case O(log k) (binary search)
 	 *
 	 * @param stationIndex - position of the station on the line
 	 * @return position of the stop , or -1 if the journey does not stop there

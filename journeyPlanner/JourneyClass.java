@@ -53,17 +53,21 @@ public class JourneyClass implements Journey {
 
 	@Override
 	public  int positionOf(int stationIndex){
-		int position = -1;
-		boolean found= false;
-		int i = 0;
-		while(!found && i < stations.length){
-			if(stations[i] == stationIndex){
-				position = i;
-				found = true;
-			}
-			i++;
+		int low = 0;
+		int high = stations.length - 1;
+		
+		while(low <= high) {
+			int mid = low + ((high - low) / 2);
+			
+			if(stations[mid] == stationIndex)
+				return mid;
+			
+			if(stations[mid] < stationIndex)
+				low = mid + 1;
+			else
+				high = mid - 1;
 		}
-		return position;
+		return -1;
 	}
 
 	/**
@@ -71,8 +75,8 @@ public class JourneyClass implements Journey {
 	 *
 	 * Time complexity: best case O(1); worst case O(1) (compares the identifiers).
 	 *
-	 * @param other   the reference object with which to compare.
-	 * @return
+	 * @param other - the reference object with which to compare.
+	 * @return true if the given object is a Journey with the same ID, otherwise false
 	 */
 	@Override
 	public boolean equals(Object other) {

@@ -35,8 +35,8 @@ public interface JourneyPlanner extends Serializable {
 	 *
 	 * Time complexity: best case O(1); worst case O(S) (all names in the same position of the hash table);
 	 * O(1) expected.
-	 * @param name
-	 * @return
+	 * @param name of the station
+	 * @return true iff station exists on the line, otherwise false
 	 */
 	boolean hasStation(String name);
 
@@ -54,8 +54,8 @@ public interface JourneyPlanner extends Serializable {
 	/**
 	 * Adds a journey to the network.
 	 *
-	 * Time complexity (k = stops of the journey, P = departures of a station): best case O(k); worst case O(k*P)
-	 * (each departure is inserted in a degenerate tree); on average O(k log P).
+	 * Time complexity (k = stops of the journey, P = departures of a station): best case O(k); 
+	 * worst case and average case O(k log P) (balanced tree)
 	 *
 	 * @param ID - identifier of the journey
 	 * @param stops - stops of the journey, in the order of the line
@@ -67,7 +67,7 @@ public interface JourneyPlanner extends Serializable {
 	 * the destination. Ties are broken by the journey that has been in the system for longer.
 	 *
 	 * Time complexity (k = stops of a journey, P = departures of the origin): best case O(1) (the first departure is
-	 * the answer); worst case O(P*k) (every departure is visited and the destination is searched among k stops).
+	 * the answer); worst case O(P*log k) (every departure is visited and the destination is searched among k stops).
 	 *
 	 * @param origin - name of the origin station
 	 * @param destination - name of the destination station
@@ -83,7 +83,7 @@ public interface JourneyPlanner extends Serializable {
 	 *
 	 * Time complexity (k = stops of a journey, P = departures of the origin):
 	 * best case O(1) (no departures before the end of the interval);
-	 * worst case O(P*k) (every departure is inside the interval).
+	 * worst case O(P*log k) (every departure is inside the interval).
 	 *
 	 * @param origin - name of the origin station
 	 * @param destination - name of the destination station
@@ -96,10 +96,30 @@ public interface JourneyPlanner extends Serializable {
 	/**
 	 * Removes the journey with the given identifier.
 	 *
-	 * Time complexity (k = stops of the journey, P = departures of a station): best case O(k); worst case O(k*P)
-	 * (each departure is removed from a degenerate tree); on average O(k log P).
+	 * Time complexity (k = stops of the journey, P = departures of a station): best case O(k); 
+	 * worst case and average case O(k log P) (balanced tree)
+	 * 
 	 * @param ID - identifier of the journey
 	 */
 	void removeJourney(String ID);
+	
+	/**
+	 * Calculates the minimum number of transfers required to travel between two stations
+	 * with name "origin" and name "destination". A transfer happens when, to reach a certain station, 
+	 * you must hop from one journey to another, at a station where both journeys stop.
+	 * 
+	 * If it is possible to reach "destination" on a single Journey, that means zero transfers are required. 
+	 * 
+	 * If "destination" is impossible to reach from "origin", returns -1.
+	 * 
+	 * Temporal complexity:
+	 * best case O(1), otherwise O(S + J * k * log k)
+	 * 
+	 * @param origin - name of the origin station
+	 * @param destination - name of the destination station
+	 * @return the minimum amount of transfers to reach "destination", starting from "origin" or -1 if "destination" is
+	 * unreachable from "origin"
+	 */
+	int minTransfers(String origin, String destination);
 
 }

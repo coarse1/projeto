@@ -26,7 +26,7 @@ public interface Set<E> extends Serializable {
     /**
      * If there is an element in the set equals to a specified element,
      * returns the element; otherwise, returns null.
-     * @param element
+     * @param element to get
      * @return an element in the set equals to a specified element,
      * or null otherwise
      */
@@ -36,7 +36,7 @@ public interface Set<E> extends Serializable {
      * If there is an element in the set equals to a specified element,
      * returns true; otherwise, returns false.
      * @param element
-     * @return
+     * @return true if the set contains the element
      */
     boolean contains( E element );
 
@@ -69,7 +69,7 @@ public interface Set<E> extends Serializable {
 
     /**
      * Returns an iterator of the elements in the set.
-     * @return
+     * @return iterator of the elements in the set
      */
     Iterator<E> iterator( );
 

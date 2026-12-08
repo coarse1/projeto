@@ -30,8 +30,7 @@ public class Main {
 	 * Time complexity (c = number of commands, k = stops of a journey,
 	 * P = departures of a station, S = stations, J = journeys):
 	 * best case O(1) (there is no network nor line definition);
-	 * worst case O(S + J*k*P + c*k*P) (the network is restored and each of the
-	 * c commands costs at most O(k*P)).
+	 * average and worst case is O(S + J*k log P + c*(S + J*k log k + k log P + P log k))
 	 *
 	 * @param args - arguments (the first one is the line definition file)
 	 */
@@ -52,7 +51,7 @@ public class Main {
 	 * Reads the commands and calls the matching method, until "quit".
 	 *
 	 * Time complexity: best case O(1) (the first command is quit);
-	 * worst case O(c*k*P) (c commands, each one costs at most O(k*P)).
+	 * average and worst case is O(c*(S + J*k log k + k log P + P log k))
 	 *
 	 * @param in - Scanner
 	 * @param jp - journey planner
@@ -71,6 +70,7 @@ public class Main {
 				case FINDJOURNEY -> Main.findJourney(in, jp);
 				case FINDJOURNEYMINSTOPS -> Main.findJourneyMinStops(in, jp);
 				case REMOVEJOURNEY -> Main.removeJourney(in, jp);
+				case MINTRANSFERS -> Main.minTransfers(in, jp);
 
 				default -> {
 				}
@@ -97,8 +97,7 @@ public class Main {
 	 * and adds it, if no journey with that identifier exists.
 	 *
 	 * Time complexity: best case O(k) (the journey already exists: only the k stops
-	 * are read); worst case O(k*P) (each of the k-1 departures is inserted in the
-	 * soted map of its station, which may be degenerate; on average O(k log P)).
+	 * are read); average and worst case O(k log P)
 	 *
 	 * @param in - Scanner
 	 * @param jp - journey planner
@@ -132,8 +131,7 @@ public class Main {
 	 * or reports that there is no direct journey.
 	 *
 	 * Time complexity: best case O(1) (invalid input, or the first departure of the
-	 * origin is the answer); worst case O(P*k) (every departure of the origin is
-	 * visited and, for each one, the destination is searched among the k stops).
+	 * origin is the answer); average and worst case O(P log k)
 	 *
 	 * @param in - Scanner
 	 * @param jp - journey Planner
@@ -158,9 +156,7 @@ public class Main {
 	 * journey with the fewest stops, or reports that there is no direct journey.
 	 *
 	 * Time complexity: best case O(1) (invalid input, or no departures from the
-	 * origin); worst case O(P*k) (every departure inside the interval is visited and,
-	 * for each one, the destination is searched among the k stops; the search stops
-	 * after the end of the interval).
+	 * origin); average and worst case O(P log k)
 	 *
 	 * @param in - Scanner
 	 * @param jp - journey Planner
@@ -179,6 +175,35 @@ public class Main {
 			System.out.printf(Interactions.WRONG_ORDER.getString());
 		else
 			printTrip(jp.findJourneyMinStops(origin, destination, times[0], times[1]), true);
+	}
+	
+	/**
+	 * Command "minTransfers": reads the origin station name and destination station name.
+	 * 
+	 * Calculates the minimum number of transfers required to reach the destination, starting from the origin.
+	 * 
+	 * Temporal complexity:
+	 * best case O(1), otherwise O(S + J*k*log K)
+	 * 
+	 * @param in - Scanner
+	 * @param jp - Journey Planner
+	 */
+	private static void minTransfers(Scanner in, JourneyPlanner jp) {
+		String origin = in.nextLine().trim();
+		String destination = in.nextLine().trim();
+		
+		if(!jp.hasStation(origin) || !jp.hasStation(destination)) 
+			System.out.printf(Interactions.INVALID_STATION.getString());
+		else if (!jp.inOrder(origin, destination))
+			System.out.printf(Interactions.WRONG_ORDER.getString());
+		else {
+			int transfers = jp.minTransfers(origin, destination);
+			
+			if(transfers == -1)
+				System.out.printf(Interactions.CANT_REACH.getString());
+			else
+				System.out.printf(Interactions.TRANSFERS.getString(), transfers);
+		}
 	}
 
 	/**
@@ -228,8 +253,7 @@ public class Main {
 	 * or reports that it does not exist.
 	 *
 	 * Time complexity: best case O(1) (the journey does not exist: one search in the
-	 * hash table); worst case O(k*P) (each of the k-1 departures is removed from the
-	 * sorted map of its station; on average O(k log P)).
+	 * hash table); average and worst case O(k log P)
 	 *
 	 * @param in - Scanner
 	 * @param jp - journey planner
@@ -269,8 +293,7 @@ public class Main {
 	 * exist, it loads the line definition given as argument.
 	 *
 	 * Time complexity: best case O(1) (there is no file nor argument);
-	 * worst case O(S + J*k*P) (every journey is read and its departures are inserted
-	 * again in the sorted maps of the stations; on average O(S + J*k log P)).
+	 * average and worst case is O(S + J*k log P)).
 	 *
 	 * @param mainArgs - program arguments
 	 * @return restored network or null

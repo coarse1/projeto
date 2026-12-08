@@ -81,7 +81,7 @@ abstract class LinkedList<E> implements Serializable {
 	 *
 	 * Time complexity: best case O(1); worst case O(1).
 	 *
-	 * @param newNode
+	 * @param newNode - node to be inserted
 	 */
 	void addFirstNode(LinkedNode<E> newNode) {
 		if (newNode == null) {
@@ -104,7 +104,7 @@ abstract class LinkedList<E> implements Serializable {
 	 *
 	 * Time complexity: best case O(1); worst case O(1)
 	 *
-	 * @param newNode
+	 * @param newNode - node to be inserted
 	 */
 	void addLastNode(LinkedNode<E> newNode) {
 		if (newNode == null) {
@@ -124,8 +124,8 @@ abstract class LinkedList<E> implements Serializable {
 	/**
 	 * Record with two nodes (prev, node)
 	 * 
-	 * @param prev
-	 * @param node
+	 * @param prev - the node previous to "node"
+	 * @param node - a certain node
 	 */
 	record pairNode<E>(LinkedNode<E> prev, LinkedNode<E> node) {
 	}
@@ -136,7 +136,7 @@ abstract class LinkedList<E> implements Serializable {
 	 * Time complexity: best case O(1); worst case O(n)
 	 *
 	 * @pre: pair.previous()!=null && pair.node()!=null
-	 * @param newNode
+	 * @param newNode - node to be inserted
 	 */
 	void addMiddleNode(pairNode<E> pair, LinkedNode<E> newNode) {
 		if (pair == null || pair.prev() == null || pair.node() == null || newNode == null) {
@@ -153,7 +153,7 @@ abstract class LinkedList<E> implements Serializable {
 	 * Time complexity: best case O(1); worst case O(1)
 	 *
 	 * @pre: !isEmpty()
-	 * @return
+	 * @return E element that was removed
 	 */
 	E removeFirstNode() {
 		if (this.isEmpty()) {
@@ -176,7 +176,7 @@ abstract class LinkedList<E> implements Serializable {
 	 * Time complexity: best case O(1); worst case O(n)
 	 * O(1) if the list is empty or size == 1, otherwise O(n)
 	 *
-	 * @return
+	 * @return E element that was removed
 	 */
 	E removeLastNode(pairNode<E> pair) {
 		if (this.isEmpty()) {
@@ -203,7 +203,7 @@ abstract class LinkedList<E> implements Serializable {
 	 * Time complexity: best case O(1); worst case O(n)
 	 *
 	 * @pre: pair.previous()!=null && pair.node()!=null
-	 * @param pair
+	 * @param pair - pair of nodes, "node" and the previous to "node", "prev"
 	 */
 	void removeMiddleNode(pairNode<E> pair) {
 		if (this.isEmpty() || pair == null || pair.prev() == null || pair.node() == null) {
